@@ -1,6 +1,6 @@
 
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   ShieldCheck,
   Mail,
@@ -15,16 +15,14 @@ function Auth() {
   const [activeTab, setActiveTab] = useState('signin')
   const [showPassword, setShowPassword] = useState(false)
 
+  const navigate = useNavigate()
   const isSignIn = activeTab === 'signin'
 
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    alert(
-      isSignIn
-        ? 'Sign In interface is working!'
-        : 'Sign Up interface is working!'
-    )
+    // Frontend demo navigation
+    navigate('/dashboard')
   }
 
   return (
@@ -247,4 +245,3 @@ function Auth() {
 }
 
 export default Auth
-
